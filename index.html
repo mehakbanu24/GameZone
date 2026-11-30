@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameZone</title>
+  <link rel="stylesheet" href="gamezone/styles.css" />
+</head>
+<body>
+  <header class="gz-header">
+    <div class="gz-brand">GAMEZONE</div>
+    <nav class="gz-steps" aria-label="Setup steps">
+      <span id="step-1" class="gz-step is-active">1 Game</span>
+      <span id="step-2" class="gz-step">2 Players</span>
+      <span id="step-3" class="gz-step">3 Play</span>
+    </nav>
+  </header>
+
+  <main class="gz-main">
+    <!-- Step 1: pick a game -->
+    <section id="view-select" class="gz-view is-visible" aria-labelledby="select-title">
+      <h1 id="select-title" class="gz-title">Choose your game</h1>
+      <div id="game-grid" class="gz-grid" role="radiogroup" aria-label="Games"></div>
+      <div class="gz-actions">
+        <button id="btn-to-players" class="gz-btn gz-btn--primary" type="button" disabled>Next: players</button>
+      </div>
+    </section>
+
+    <!-- Step 2: players -->
+    <section id="view-players" class="gz-view" aria-labelledby="players-title">
+      <h1 id="players-title" class="gz-title">Who is playing?</h1>
+      <p class="gz-subtitle" id="players-hint"></p>
+      <div class="gz-count">
+        <button id="btn-minus" class="gz-btn gz-btn--ghost" type="button" aria-label="Remove player">&minus;</button>
+        <output id="player-count" class="gz-count-value" aria-live="polite">2</output>
+        <button id="btn-plus" class="gz-btn gz-btn--ghost" type="button" aria-label="Add player">+</button>
+      </div>
+      <form id="player-names" class="gz-names" autocomplete="off"></form>
+      <div class="gz-actions">
+        <button id="btn-back-select" class="gz-btn gz-btn--ghost" type="button">Back</button>
+        <button id="btn-start" class="gz-btn gz-btn--primary" type="button">Start game</button>
+      </div>
+    </section>
+
+    <!-- Step 3: play -->
+    <section id="view-play" class="gz-view" aria-labelledby="play-title">
+      <div class="gz-play-bar">
+        <h1 id="play-title" class="gz-title gz-title--small"></h1>
+        <button id="btn-exit" class="gz-btn gz-btn--ghost" type="button">Exit to menu</button>
+      </div>
+      <div id="game-root" class="gz-game-root"></div>
+      <div id="result-panel" class="gz-result" hidden>
+        <h2 class="gz-result-title">Game over</h2>
+        <p id="result-text" class="gz-result-text"></p>
+        <div class="gz-actions">
+          <button id="btn-replay" class="gz-btn gz-btn--ghost" type="button">Play again</button>
+          <button id="btn-new" class="gz-btn gz-btn--primary" type="button">New game</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Core (must load first) -->
+  <script src="gamezone/core.js"></script>
+  <!-- Games: each file self-registers via GameZone.register(...) -->
+  <script src="gamezone/games/pingpong.js"></script>
+  <script src="gamezone/games/sudoku.js"></script>
+  <script src="gamezone/games/mathpuzzle.js"></script>
+  <script src="gamezone/games/quiz.js"></script>
+  <script src="gamezone/games/memory.js"></script>
+  <script src="gamezone/games/tictactoe.js"></script>
+  <script src="gamezone/games/hangman.js"></script>
+  <script src="gamezone/games/wordscramble.js"></script>
+  <script src="gamezone/games/rockpaperscissors.js"></script>
+  <script src="gamezone/games/reactiontest.js"></script>
+  <script src="gamezone/app.js"></script>
+</body>
+</html>
